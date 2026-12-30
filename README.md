@@ -1,74 +1,115 @@
-<div align="center">
+<p align="center">
+  <img src="docs/images/hero-banner.jpg" alt="WhatsApp AI Assistant and Group Manager" width="100%" />
+</p>
 
-<img src="docs/images/hero-banner.jpg" alt="WhatsApp AI: Privacy-First Assistant and Group Manager" width="100%" />
+<h1 align="center">WhatsApp AI Assistant</h1>
 
-# WhatsApp AI Assistant & Group Manager
+<p align="center">
+  A privacy-first WhatsApp bot and optional group manager built on Node.js, Express, and Google Gemini — designed to run on free-tier hosting without permanently storing messages.
+</p>
 
-**Privacy-first WhatsApp AI assistant and opt-in group manager** powered by **Google Gemini**, **WhatsApp Cloud API**, and **Baileys** on **Node.js (Express)**. Designed for ₹0 hosting with zero permanent message storage.
+<p align="center">
+  <img alt="Node.js 20+" src="https://img.shields.io/badge/Node.js-20%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white" />
+  <img alt="Google Gemini" src="https://img.shields.io/badge/Google_Gemini-AI-4285F4?style=flat-square&logo=googlegemini&logoColor=white" />
+  <img alt="Express 5" src="https://img.shields.io/badge/Express-5.x-111827?style=flat-square&logo=express&logoColor=white" />
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-EAB308?style=flat-square" /></a>
+</p>
 
-[![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](package.json)
-[![Google Gemini](https://img.shields.io/badge/Google_Gemini-AI-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)](https://ai.google.dev/)
-[![Express](https://img.shields.io/badge/Express-5.x-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
-
-[Quick Start](#quick-start) · [Commands](#commands) · [Group Admin Docs](docs/GROUP-ADMIN.md) · [Privacy](#privacy--security) · [Deploy](#deploy)
-
-</div>
+<p align="center">
+  <a href="#quick-setup">Quick setup</a> ·
+  <a href="#chat-commands">Commands</a> ·
+  <a href="#dashboard">Dashboard</a> ·
+  <a href="docs/GROUP-ADMIN.md">Group Admin Docs</a> ·
+  <a href="#hosting">Hosting</a>
+</p>
 
 ---
 
-## Mission Control Dashboard
+## Dashboard
 
-<a href="docs/images/dashboard.png"><img src="docs/images/dashboard.png" alt="Mission Control dashboard showing uptime, model router, privacy guards, and group admin controls" width="100%" /></a>
+<a href="docs/images/dashboard.png">
+  <img src="docs/images/dashboard.png" alt="Mission Control dashboard showing uptime, model routing, privacy guards, and group admin controls" width="100%" />
+</a>
 
-Open `http://localhost:3000/dashboard` after `npm start` for live telemetry, privacy guards, model routing, knowledge base controls, and opt-in group moderation.
+Once the server is running, visit `http://localhost:3000/dashboard` to check uptime, model routing, privacy guard status, knowledge base controls, and group moderation settings.
 
-## Highlights
+## What it can do
 
-- **Multimodal Gemini assistant:** Text, voice notes, images, PDFs/docs, YouTube summaries, Instagram reels, webpage digests, and location snapshots with automatic fallback models.
-- **Built-in productivity:** Scheduled reminders (`/remind`), to-do lists (`/todo`), dynamic personas (`coder`, `tutor`, `executive`), voice replies (`/voice on`), image generation (`/image`), and web search grounding (`/search on`).
-- **Opt-in Group Administrator:** Six specialized agents with per-group switches, cross-group memory isolation, human approval queue for high-impact actions, and Emergency Stop. See **[docs/GROUP-ADMIN.md](docs/GROUP-ADMIN.md)**.
-- **Observability:** Prometheus metrics (`GET /metrics`), structured JSON logs, request correlation IDs, and daily quota guards (`/usage`).
+- **Handles more than text:** Replies to messages, voice notes, images, PDFs/docs, YouTube links, Instagram reels, webpage summaries, and shared locations — with automatic model fallbacks if one hits a limit.
+- **Everyday helpers:** Reminders (`/remind`), quick to-do lists (`/todo`), switchable personas (`coder`, `tutor`, `executive`), voice replies, image generation, and live web search grounding.
+- **Opt-in group admin:** Six modular agents with per-group toggles, isolated group memory, an approval queue for high-impact actions, and an Emergency Stop switch. Details live in [docs/GROUP-ADMIN.md](docs/GROUP-ADMIN.md).
+- **Monitoring built in:** Prometheus metrics at `GET /metrics`, structured JSON logs, request correlation IDs, and daily quota tracking (`/usage`).
 
-> **Note:** Personal group management uses Baileys (unofficial WhatsApp Web session) and carries account-restriction risk. Meta's official Cloud API does not access personal group chats.
+> **Heads up on personal groups:** Group management relies on Baileys (an unofficial WhatsApp Web session), which carries a risk of account restrictions. Meta's official Cloud API does not support personal group chats.
 
-## Commands
+## Chat commands
 
-| Command | Action |
+| Command | What it does |
 | :--- | :--- |
-| `/remind 10m <text>` | Schedule a reminder (`10m`, `18:30`, or date) |
-| `/todo` · `/todos` · `/done` | Manage quick tasks |
-| `/persona <mode>` | Switch between `default`, `coder`, `tutor`, `executive` |
-| `/search on\|off` | Toggle live Google Search grounding |
-| `/voice on\|off` | Toggle voice-note audio replies |
-| `/image <prompt>` | Generate an image |
-| `/usage` | Check daily quota usage |
+| `/remind 10m <text>` | Set a reminder (`10m`, `18:30`, or a specific date) |
+| `/todo` · `/todos` · `/done` | Add, view, or finish quick tasks |
+| `/persona <mode>` | Switch between `default`, `coder`, `tutor`, and `executive` |
+| `/search on\|off` | Turn live Google Search grounding on or off |
+| `/voice on\|off` | Toggle voice-note replies |
+| `/image <prompt>` | Generate an image right in chat |
+| `/usage` | Check how much of your daily quota is used |
 
-## Privacy & Security
+## Privacy & safety
 
-- **Zero-disk defaults:** Volatile RAM session memory with TTL eviction and zero-content logging.
-- **PII & Luhn redaction:** Strips card numbers, Aadhaar IDs, CVVs, PINs, passwords, and OTPs before prompting.
-- **Strict webhook guards:** Timing-safe HMAC-SHA256 verification, phone whitelist, dual rate limiting, and streaming media size caps.
+- **No permanent message storage:** Session history stays in RAM with TTL eviction and zero-content logs by default.
+- **Automatic PII redaction:** Strips card numbers (with Luhn checks), Aadhaar IDs, CVVs, PINs, passwords, and OTPs before sending prompts to the model.
+- **Strict webhook protection:** Timing-safe HMAC-SHA256 verification, phone number whitelist, dual rate limiting, and streaming media size caps.
 
-## Quick Start
+## Quick setup
 
-```bash
-npm install
-cp .env.example .env    # Add GEMINI_API_KEY and WhatsApp credentials
-npm run preflight       # Verify environment config
-npm test                # Run unit and integration tests
-npm run dev             # Development mode (or npm start for production)
-```
+### What you'll need
 
-For local Meta webhooks, expose port `3000` using Cloudflare Tunnel (`cloudflared tunnel --url http://localhost:3000`) or `ngrok`.
+- **Node.js 20+**
+- A **Google Gemini API key**
+- Either Meta WhatsApp Cloud API credentials or a Baileys session (see `.env.example`)
 
-## Deploy
+### Run it locally
 
-Ready for free-tier hosting with included configs:
-- **Render** (standard Node web service)
-- **Railway** ([`railway.json`](railway.json))
-- **Koyeb** ([`koyeb.yaml`](koyeb.yaml))
-- **Docker** ([`Dockerfile`](Dockerfile) / [`docker-compose.yml`](docker-compose.yml))
+1. **Clone and install**
+
+   ```bash
+   git clone https://github.com/pjraowarrior021-gif/whatsapp-ai-assistant.git
+   cd whatsapp-ai-assistant
+   npm install
+   ```
+
+2. **Configure your environment**
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   Open `.env` and fill in `GEMINI_API_KEY` and your WhatsApp settings.
+
+3. **Run the quick check and tests**
+
+   ```bash
+   npm run preflight
+   npm test
+   ```
+
+4. **Start the app**
+
+   ```bash
+   npm run dev     # local dev with reload
+   # or: npm start # production mode
+   ```
+
+To test Meta webhooks from your laptop, expose port `3000` with Cloudflare Tunnel (`cloudflared tunnel --url http://localhost:3000`) or `ngrok`.
+
+## Hosting
+
+Configs are already included for free-tier friendly deployments:
+
+- **Render** — standard Node.js web service
+- **Railway** — [`railway.json`](railway.json)
+- **Koyeb** — [`koyeb.yaml`](koyeb.yaml)
+- **Docker** — [`Dockerfile`](Dockerfile) and [`docker-compose.yml`](docker-compose.yml)
 
 ## License
 
