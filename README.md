@@ -73,8 +73,8 @@ Once the server is running, visit `http://localhost:3000/dashboard` to check upt
 1. **Clone and install**
 
    ```bash
-   git clone https://github.com/pjraowarrior021-gif/whatsapp-ai-assistant.git
-   cd whatsapp-ai-assistant
+   git clone https://github.com/pjraowarrior021-gif/WhatsApp-AI-Assistant.git
+   cd WhatsApp-AI-Assistant
    npm install
    ```
 
