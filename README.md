@@ -44,15 +44,15 @@ Once the server is running, visit `http://localhost:3000/dashboard` to check upt
 
 ## Chat commands
 
-| Command | What it does |
-| :--- | :--- |
-| `/remind 10m <text>` | Set a reminder (`10m`, `18:30`, or a specific date) |
-| `/todo` · `/todos` · `/done` | Add, view, or finish quick tasks |
-| `/persona <mode>` | Switch between `default`, `coder`, `tutor`, and `executive` |
-| `/search on\|off` | Turn live Google Search grounding on or off |
-| `/voice on\|off` | Toggle voice-note replies |
-| `/image <prompt>` | Generate an image right in chat |
-| `/usage` | Check how much of your daily quota is used |
+| Command                      | What it does                                                |
+| :--------------------------- | :---------------------------------------------------------- |
+| `/remind 10m <text>`         | Set a reminder (`10m`, `18:30`, or a specific date)         |
+| `/todo` · `/todos` · `/done` | Add, view, or finish quick tasks                            |
+| `/persona <mode>`            | Switch between `default`, `coder`, `tutor`, and `executive` |
+| `/search on\|off`            | Turn live Google Search grounding on or off                 |
+| `/voice on\|off`             | Toggle voice-note replies                                   |
+| `/image <prompt>`            | Generate an image right in chat                             |
+| `/usage`                     | Check how much of your daily quota is used                  |
 
 ## Privacy & safety
 
